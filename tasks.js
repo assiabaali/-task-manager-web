@@ -30,7 +30,7 @@ function toggleTask(tasks, index) {
 
 // Supprime la tâche numéro index.
 function removeTask(tasks, index) {
-  tasks.splice(index, 2);
+  tasks.splice(index, 1);
   return tasks;
 }
 
