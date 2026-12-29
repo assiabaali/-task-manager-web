@@ -1,12 +1,12 @@
-name: Tests                      # nom du workflow
+name: Tests et build
 on:
-  push:                          # QUAND : à chaque git push
+  push:
 jobs:
   test:
-    runs-on: ubuntu-latest       # OÙ : sur un runner
-    steps:                       # QUOI : les étapes, dans l’ordre
+    runs-on: ubuntu-latest
+    steps:
       - name: Récupérer le code
-        uses: actions/checkout@v7      # uses = action toute faite
+        uses: actions/checkout@v7
       - name: Préparer Node.js
         uses: actions/setup-node@v7
         with:
@@ -14,4 +14,11 @@ jobs:
       - name: Installer les dépendances
         run: npm install
       - name: Lancer les tests
-        run: npm test                # run = commande de terminal
+        run: npm test
+      - name: Construire l'application
+        run: npm run build
+      - name: Conserver l'artefact
+        uses: actions/upload-artifact@v7
+        with:
+          name: task-manager-web
+          path: dist/
