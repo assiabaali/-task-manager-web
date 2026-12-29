@@ -1,9 +1,17 @@
-name: Tests
+name: Tests                      # nom du workflow
 on:
-  push:
+  push:                          # QUAND : à chaque git push
 jobs:
   test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Dire bonjour
-        run: echo "Bonjour, ici la CI de Task Manager"
+    runs-on: ubuntu-latest       # OÙ : sur un runner
+    steps:                       # QUOI : les étapes, dans l’ordre
+      - name: Récupérer le code
+        uses: actions/checkout@v7      # uses = action toute faite
+      - name: Préparer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Installer les dépendances
+        run: npm install
+      - name: Lancer les tests
+        run: npm test                # run = commande de terminal
